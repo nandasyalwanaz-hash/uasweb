@@ -1,0 +1,132 @@
+========================================================
+PANDUAN INSTALASI SISTEM INFORMASI PUSKESMAS LIMPASU
+========================================================
+
+REQUIREMENTS:
+- PHP 7.4+
+- MySQL/MariaDB 5.7+
+- Web Server (Apache/Nginx)
+- XAMPP/WAMP/LAMP (recommended)
+
+========================================================
+LANGKAH INSTALASI:
+========================================================
+
+1. EKSTRAK FILE
+   - Ekstrak file puskesmas_webapp.zip
+   - Copy folder ke:
+     * XAMPP: C:\xampp\htdocs\puskesmas_webapp
+     * Linux: /var/www/html/puskesmas_webapp
+
+2. BUAT DATABASE
+   - Buka phpMyAdmin (http://localhost/phpmyadmin)
+   - Buat database baru: puskesmas_db
+   - Import file: database.sql
+
+3. KONFIGURASI DATABASE
+   - Edit file: config/database.php
+   - Sesuaikan username & password MySQL
+
+4. AKSES WEBSITE
+   - Buka browser
+   - URL: http://localhost/puskesmas_webapp/
+
+========================================================
+FITUR UTAMA:
+========================================================
+
+✓ 8 MASTER DATA (CRUD Lengkap):
+  1. Master User
+  2. Master Pasien
+  3. Master Poli
+  4. Master Tenaga Medis
+  5. Master Tindakan
+  6. Master ICDX (Diagnosa)
+  7. Master Obat
+  8. Master Asuransi
+
+✓ 5 TRANSAKSI DATA (CRUD Lengkap):
+  1. Transaksi Pendaftaran
+  2. Transaksi Kunjungan
+  3. Transaksi Pemeriksaan
+  4. Transaksi Diagnosa
+  5. Transaksi Resep Obat
+
+✓ 2 LAPORAN (JOIN Multi-Tabel):
+  1. Laporan Kunjungan (JOIN 5 tabel)
+  2. Laporan Resep & Obat (JOIN 6 tabel)
+
+✓ PROFILE USER (Sederhana)
+
+========================================================
+DEFAULT LOGIN:
+========================================================
+Username: nandasw
+Password: password123
+
+========================================================
+STRUKTUR FOLDER:
+========================================================
+puskesmas_webapp/
+├── assets/          # CSS & JavaScript
+├── config/          # Database config
+├── images/          # Gambar
+├── pages/           # Halaman aplikasi
+├── database.sql     # Database
+├── index.php        # Homepage
+└── README.md        # Dokumentasi lengkap
+
+========================================================
+MENU UTAMA:
+========================================================
+
+MASTER DATA:
+- Data User
+- Data Pasien
+- Data Poli
+- Data Tenaga Medis
+- Data Tindakan
+- Data ICDX
+- Data Obat
+- Data Asuransi
+
+TRANSAKSI DATA:
+- Transaksi Pendaftaran
+- Transaksi Kunjungan
+- Transaksi Pemeriksaan
+- Transaksi Diagnosa
+- Transaksi Resep Obat
+
+LAPORAN:
+- Laporan Kunjungan Pasien
+- Laporan Resep & Obat
+
+PROFILE:
+- Profile Saya
+
+========================================================
+TROUBLESHOOTING:
+========================================================
+
+Problem: Connection refused
+Solution: Start MySQL service
+
+Problem: Access denied
+Solution: Cek username/password di config/database.php
+
+Problem: Table doesn't exist
+Solution: Import ulang database.sql
+
+Problem: Cannot insert/update
+Solution: Cek foreign key constraints
+
+========================================================
+KONTAK:
+========================================================
+Developer: Nanda Syalwa Nazella
+Email: nanda.syalwa@email.com
+Phone: 081234567890
+
+========================================================
+Selamat Menggunakan!
+========================================================

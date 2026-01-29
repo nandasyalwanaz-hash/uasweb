@@ -1,0 +1,246 @@
+================================================================================
+DOKUMENTASI STRUKTUR DATABASE - PUSKESMAS LIMPASU
+================================================================================
+
+DATABASE: puskesmas_db
+
+================================================================================
+MASTER DATA (8 Tables)
+================================================================================
+
+1. master_user
+   ├─ id_user (PK)
+   ├─ nama_lengkap
+   ├─ username (UNIQUE)
+   ├─ email (UNIQUE)
+   ├─ password
+   ├─ foto_profile
+   ├─ bio
+   ├─ telepon
+   ├─ alamat
+   └─ tanggal_dibuat
+
+2. master_pasien
+   ├─ id_pasien (PK)
+   ├─ nik (UNIQUE)
+   ├─ no_rm (UNIQUE)
+   ├─ nama_pasien
+   ├─ jenis_kelamin (Laki-laki/Perempuan)
+   ├─ tanggal_lahir
+   ├─ alamat
+   ├─ telepon
+   ├─ golongan_darah
+   └─ created_at
+
+3. master_poli
+   ├─ id_poli (PK)
+   ├─ kode_poli (UNIQUE)
+   ├─ nama_poli
+   ├─ gedung
+   ├─ lantai
+   ├─ status (Aktif/Nonaktif)
+   └─ created_at
+
+4. master_tenaga_medis
+   ├─ id_tenaga_medis (PK)
+   ├─ nip (UNIQUE)
+   ├─ nama
+   ├─ jabatan
+   ├─ spesialisasi
+   ├─ telepon
+   ├─ email
+   ├─ id_poli (FK -> master_poli)
+   ├─ status (Aktif/Nonaktif)
+   └─ created_at
+
+5. master_tindakan
+   ├─ id_tindakan (PK)
+   ├─ kode_tindakan (UNIQUE)
+   ├─ nama_tindakan
+   ├─ kategori
+   ├─ biaya
+   ├─ keterangan
+   └─ created_at
+
+6. master_icdx
+   ├─ id_icdx (PK)
+   ├─ kode_icd (UNIQUE)
+   ├─ nama_diagnosa
+   ├─ kategori
+   ├─ keterangan
+   └─ created_at
+
+7. master_obat
+   ├─ id_obat (PK)
+   ├─ kode_obat (UNIQUE)
+   ├─ nama_obat
+   ├─ jenis_obat
+   ├─ satuan
+   ├─ harga_satuan
+   ├─ stok
+   ├─ keterangan
+   └─ created_at
+
+8. master_asuransi
+   ├─ id_asuransi (PK)
+   ├─ kode_asuransi (UNIQUE)
+   ├─ nama_asuransi
+   ├─ jenis_asuransi
+   ├─ persentase_cover
+   ├─ kontak
+   ├─ status (Aktif/Nonaktif)
+   └─ created_at
+
+================================================================================
+TRANSAKSI DATA (5 Tables)
+================================================================================
+
+1. transaksi_pendaftaran
+   ├─ id_pendaftaran (PK)
+   ├─ no_pendaftaran (UNIQUE)
+   ├─ id_pasien (FK -> master_pasien)
+   ├─ id_poli (FK -> master_poli)
+   ├─ tanggal_daftar
+   ├─ jam_daftar
+   ├─ keluhan
+   ├─ status_daftar (Menunggu/Dipanggil/Selesai/Batal)
+   └─ created_at
+
+2. transaksi_kunjungan
+   ├─ id_kunjungan (PK)
+   ├─ no_kunjungan (UNIQUE)
+   ├─ id_pendaftaran (FK -> transaksi_pendaftaran)
+   ├─ id_pasien (FK -> master_pasien)
+   ├─ id_poli (FK -> master_poli)
+   ├─ id_asuransi (FK -> master_asuransi, nullable)
+   ├─ tanggal_kunjungan
+   ├─ jam_kunjungan
+   ├─ status_kunjungan (Terdaftar/Sedang Diperiksa/Selesai)
+   └─ created_at
+
+3. transaksi_pemeriksaan
+   ├─ id_pemeriksaan (PK)
+   ├─ id_kunjungan (FK -> transaksi_kunjungan)
+   ├─ id_tenaga_medis (FK -> master_tenaga_medis)
+   ├─ tekanan_darah
+   ├─ suhu_tubuh
+   ├─ berat_badan
+   ├─ tinggi_badan
+   ├─ keluhan_utama
+   ├─ anamnesa
+   ├─ pemeriksaan_fisik
+   ├─ tanggal_pemeriksaan
+   └─ created_at
+
+4. transaksi_diagnosa
+   ├─ id_diagnosa (PK)
+   ├─ id_pemeriksaan (FK -> transaksi_pemeriksaan)
+   ├─ id_icdx (FK -> master_icdx)
+   ├─ jenis_diagnosa (Primer/Sekunder)
+   ├─ keterangan
+   └─ created_at
+
+5. transaksi_resep_obat
+   ├─ id_resep (PK)
+   ├─ no_resep (UNIQUE)
+   ├─ id_pemeriksaan (FK -> transaksi_pemeriksaan)
+   ├─ id_obat (FK -> master_obat)
+   ├─ jumlah
+   ├─ dosis
+   ├─ aturan_pakai
+   ├─ keterangan
+   ├─ total_harga
+   └─ created_at
+
+================================================================================
+RELASI ANTAR TABEL
+================================================================================
+
+MASTER DATA RELATIONSHIPS:
+───────────────────────────
+master_tenaga_medis → master_poli (Many to One)
+  Setiap tenaga medis ditempatkan di satu poli
+
+TRANSAKSI FLOW:
+───────────────────────────
+1. PENDAFTARAN
+   master_pasien → transaksi_pendaftaran ← master_poli
+   
+2. KUNJUNGAN
+   transaksi_pendaftaran → transaksi_kunjungan ← master_asuransi
+   
+3. PEMERIKSAAN
+   transaksi_kunjungan → transaksi_pemeriksaan ← master_tenaga_medis
+   
+4. DIAGNOSA
+   transaksi_pemeriksaan → transaksi_diagnosa ← master_icdx
+   
+5. RESEP
+   transaksi_pemeriksaan → transaksi_resep_obat ← master_obat
+
+================================================================================
+LAPORAN JOIN QUERIES
+================================================================================
+
+LAPORAN 1: Kunjungan Pasien (JOIN 5 Tables)
+────────────────────────────────────────────
+SELECT ... FROM transaksi_kunjungan
+INNER JOIN transaksi_pendaftaran
+INNER JOIN master_pasien
+INNER JOIN master_poli
+LEFT JOIN master_asuransi
+
+LAPORAN 2: Resep & Obat (JOIN 6 Tables)
+────────────────────────────────────────────
+SELECT ... FROM transaksi_resep_obat
+INNER JOIN master_obat
+INNER JOIN transaksi_pemeriksaan
+INNER JOIN transaksi_kunjungan
+INNER JOIN master_pasien
+INNER JOIN master_tenaga_medis
+
+================================================================================
+FOREIGN KEY CONSTRAINTS
+================================================================================
+
+CASCADE DELETE: None (untuk menjaga integritas data historis)
+ON DELETE SET NULL: id_poli, id_asuransi (pada relasi optional)
+ON DELETE RESTRICT: Semua relasi transaksi (wajib ada)
+
+================================================================================
+INDEXES
+================================================================================
+
+PRIMARY KEY: Semua id_* kolom
+UNIQUE KEY: nik, no_rm, username, email, kode_*, no_pendaftaran, no_kunjungan, no_resep
+FOREIGN KEY: Semua id_* yang mereferensi tabel lain
+
+================================================================================
+DATA DUMMY TERSEDIA
+================================================================================
+
+✓ 1 User
+✓ 4 Poli
+✓ 5 Tenaga Medis
+✓ 4 Pasien
+✓ 5 Tindakan
+✓ 5 ICDX
+✓ 5 Obat
+✓ 3 Asuransi
+✓ 4 Pendaftaran
+✓ 3 Kunjungan
+✓ 3 Pemeriksaan
+✓ 3 Diagnosa
+✓ 5 Resep Obat
+
+================================================================================
+CATATAN PENTING
+================================================================================
+
+1. Semua tabel transaksi harus mengacu ke master data yang valid
+2. Hapus master data hanya jika tidak ada transaksi terkait
+3. Gunakan prepared statements untuk keamanan (sudah diimplementasi)
+4. Backup database secara berkala
+5. Foreign key menjaga integritas referensial
+
+================================================================================

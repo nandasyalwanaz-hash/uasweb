@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview Tema Earthtone - Puskesmas Limpasu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #9CAF88 0%, #5D4E37 100%);
+            padding: 2em;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1em;
+            padding: 3em;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #5D4E37;
+            text-align: center;
+            margin-bottom: 0.5em;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #8B7355;
+            margin-bottom: 2em;
+            font-size: 1.2em;
+        }
+        
+        .section {
+            margin: 3em 0;
+        }
+        
+        .section h2 {
+            color: #5D4E37;
+            border-bottom: 3px solid #C87941;
+            padding-bottom: 0.5em;
+            margin-bottom: 1em;
+        }
+        
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5em;
+            margin: 2em 0;
+        }
+        
+        .color-card {
+            border-radius: 0.5em;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .color-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .color-sample {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .color-info {
+            padding: 1em;
+            background: #FAF6F0;
+        }
+        
+        .color-name {
+            font-weight: bold;
+            color: #5D4E37;
+            margin-bottom: 0.5em;
+        }
+        
+        .color-code {
+            color: #8B7355;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+        
+        .color-usage {
+            color: #A8998B;
+            font-size: 0.85em;
+            margin-top: 0.5em;
+        }
+        
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2em;
+            margin: 2em 0;
+        }
+        
+        .component-card {
+            background: #F5E6D3;
+            padding: 1.5em;
+            border-radius: 0.5em;
+            border-left: 4px solid #C87941;
+        }
+        
+        .btn {
+            padding: 0.8em 1.5em;
+            border: none;
+            border-radius: 0.35em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0.5em 0.5em 0.5em 0;
+        }
+        
+        .btn-primary {
+            background: #C87941;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5D4E37;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .btn-success {
+            background: #9CAF88;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #7A8450;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .form-group {
+            margin: 1em 0;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #5D4E37;
+            font-weight: 600;
+            margin-bottom: 0.5em;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.9em;
+            background: #FAF6F0;
+            border: 2px solid #A8998B;
+            color: #5D4E37;
+            border-radius: 0.35em;
+            font-size: 1em;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #C87941;
+            box-shadow: 0 0 0 3px rgba(200, 121, 65, 0.1);
+        }
+        
+        table {
+            width: 100%;
+            background: white;
+            border-radius: 0.5em;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(93, 78, 55, 0.1);
+        }
+        
+        table thead {
+            background: #5D4E37;
+            color: #F5E6D3;
+        }
+        
+        table th {
+            padding: 1em;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        table td {
+            padding: 0.75em 1em;
+            color: #8B7355;
+            border-bottom: 1px solid rgba(93, 78, 55, 0.1);
+        }
+        
+        table tbody tr:nth-child(even) {
+            background: rgba(245, 230, 211, 0.3);
+        }
+        
+        table tbody tr:hover {
+            background: #FAF6F0;
+        }
+        
+        .alert {
+            padding: 1em 1.5em;
+            border-radius: 0.5em;
+            margin: 1em 0;
+        }
+        
+        .alert-success {
+            background: #e8f5e9;
+            border-left: 4px solid #9CAF88;
+            color: #7A8450;
+        }
+        
+        .alert-info {
+            background: #F5E6D3;
+            border-left: 4px solid #C87941;
+            color: #8B7355;
+        }
+        
+        .screenshot-section {
+            background: #F5E6D3;
+            padding: 2em;
+            border-radius: 0.5em;
+            margin: 2em 0;
+        }
+        
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .features-list li {
+            padding: 0.8em;
+            margin: 0.5em 0;
+            background: white;
+            border-left: 4px solid #9CAF88;
+            border-radius: 0.35em;
+        }
+        
+        .features-list li:before {
+            content: "✓ ";
+            color: #9CAF88;
+            font-weight: bold;
+            margin-right: 0.5em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Tema Earthtone</h1>
+        <p class="subtitle">Puskesmas Limpasu - Sistem Informasi Manajemen</p>
+        
+        <!-- Color Palette Section -->
+        <div class="section">
+            <h2>Pallet Warna Utama</h2>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-sample" style="background: #5D4E37;">
+                        PRIMARY
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Coklat Tua</div>
+                        <div class="color-code">#5D4E37</div>
+                        <div class="color-usage">Header, Sidebar, Text</div>
+                    </div>
+                </div>
+                
+                <div class="color-card">
+                    <div class="color-sample" style="background: #8B7355;">
+                        SECONDARY
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Coklat Muda</div>
+                        <div class="color-code">#8B7355</div>
+                        <div class="color-usage">Text, Subtle elements</div>
+                    </div>
+                </div>
+                
+                <div class="color-card">
+                    <div class="color-sample" style="background: #F5E6D3; color: #5D4E37;">
+                        BACKGROUND
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Krem/Beige</div>
+                        <div class="color-code">#F5E6D3</div>
+                        <div class="color-usage">Main background, Cards</div>
+                    </div>
+                </div>
+                
+                <div class="color-card">
+                    <div class="color-sample" style="background: #9CAF88;">
+                        SUCCESS
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Hijau Sage</div>
+                        <div class="color-code">#9CAF88</div>
+                        <div class="color-usage">Success, Banner, Buttons</div>
+                    </div>
+                </div>
+                
+                <div class="color-card">
+                    <div class="color-sample" style="background: #C87941;">
+                        ACCENT
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Oranye Terra</div>
+                        <div class="color-code">#C87941</div>
+                        <div class="color-usage">Highlights, CTAs, Borders</div>
+                    </div>
+                </div>
+                
+                <div class="color-card">
+                    <div class="color-sample" style="background: #A8998B; color: white;">
+                        NEUTRAL
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Abu Warm</div>
+                        <div class="color-code">#A8998B</div>
+                        <div class="color-usage">Borders, Inputs</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Components Section -->
+        <div class="section">
+            <h2>Preview Komponen</h2>
+            
+            <div class="components-grid">
+                <div class="component-card">
+                    <h3 style="color: #5D4E37; margin-bottom: 1em;">Buttons</h3>
+                    <button class="btn btn-primary">Primary Button</button>
+                    <button class="btn btn-success">Success Button</button>
+                </div>
+                
+                <div class="component-card">
+                    <h3 style="color: #5D4E37; margin-bottom: 1em;">Form Input</h3>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" placeholder="Masukkan username">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="alert alert-success">
+                ✓ Operasi berhasil! Data telah disimpan dengan sukses.
+            </div>
+            
+            <div class="alert alert-info">
+                ℹ️ Informasi: Tema earthtone memberikan kesan profesional dan hangat.
+            </div>
+        </div>
+        
+        <!-- Table Preview -->
+        <div class="section">
+            <h2>Preview Tabel</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Pasien</th>
+                        <th>No. RM</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Ahmad Santoso</td>
+                        <td>RM-001</td>
+                        <td>Aktif</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Siti Nurhaliza</td>
+                        <td>RM-002</td>
+                        <td>Aktif</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Budi Prasetyo</td>
+                        <td>RM-003</td>
+                        <td>Aktif</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Features List -->
+        <div class="section">
+            <h2>Fitur Yang Diterapkan</h2>
+            <div class="screenshot-section">
+                <ul class="features-list">
+                    <li>Tema warna earthtone yang hangat dan profesional</li>
+                    <li>Proteksi login penuh di semua halaman</li>
+                    <li>Session timeout otomatis (30 menit)</li>
+                    <li>Desain responsive untuk mobile dan desktop</li>
+                    <li>Halaman login modern dengan gradient background</li>
+                    <li>Form styling dengan fokus effect yang smooth</li>
+                    <li>Tabel dengan hover effect dan alternating rows</li>
+                    <li>Button dengan animasi hover dan shadow</li>
+                    <li>Alert boxes dengan border accent</li>
+                    <li>Konsistensi warna di semua komponen</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Cara Menggunakan</h2>
+            <div class="component-card">
+                <ol style="color: #5D4E37; line-height: 2;">
+                    <li>Extract file <strong>uasweb-earthtone.zip</strong></li>
+                    <li>Upload ke web server Anda</li>
+                    <li>Import database dari file <strong>database.sql</strong></li>
+                    <li>Edit konfigurasi di <strong>config/database.php</strong></li>
+                    <li>Akses aplikasi melalui browser</li>
+                    <li>Login dengan username: <strong>nandasw</strong> dan password: <strong>password123</strong></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
